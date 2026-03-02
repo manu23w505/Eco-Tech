@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>EcoTech | Revisar Ubicación - Panel Administrativo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#19a0aa">
+    
+    <style>
+        :root {
+            --primary-cian: #00bcd4;
+            --primary-mint: #5dfdb4;
+            --white: #ffffff;
+            --text-dark: #2d3436;
+            --soft-blue: #eef4fb;
+            --danger: #ff5252;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Contenedor Principal Web */
+        .web-container {
+            background: var(--white);
+            width: 90%;
+            max-width: 900px; /* Más ancho para escritorio */
+            display: flex;
+            border-radius: 40px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.12);
+            overflow: hidden;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Sección Lateral (Branding) */
+        .side-branding {
+            background: var(--primary-cian);
+            width: 40%;
+            padding: 60px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+
+        .side-branding .btn-back {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: 0.3s;
+        }
+
+        .side-branding .btn-back:hover { transform: scale(1.2); }
+
+        .side-branding i.main-icon {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .side-branding h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin: 0;
+            line-height: 1.1;
+        }
+
+        /* Sección de Contenido (Formulario/Info) */
+        .main-content {
+            flex: 1;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .info-card {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .info-card img {
+            width: 120px;
+            height: 120px;
+            border-radius: 30px;
+            border: 3px solid var(--primary-mint);
+            padding: 10px;
+            background: white;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        .info-card .address {
+            color: var(--primary-cian);
+            font-weight: 600;
+            font-size: 1.1rem;
+            line-height: 1.5;
+        }
+
+        /* Cuadro de Advertencia Estilo Web */
+        .warning-banner {
+            background: var(--soft-blue);
+            border-left: 5px solid var(--primary-cian);
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+        }
+
+        .warning-banner p {
+            margin: 0;
+            color: var(--text-dark);
+            font-weight: 700;
+            font-size: 1rem;
+            line-height: 1.4;
+        }
+
+        /* Botones en Fila */
+        .button-group {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn-web {
+            flex: 1;
+            padding: 20px;
+            border: none;
+            border-radius: 20px;
+            font-family: 'Montserrat';
+            font-weight: 800;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-web-add {
+            background: var(--primary-cian);
+            color: white;
+            box-shadow: 0 10px 20px rgba(0, 188, 212, 0.2);
+        }
+
+        .btn-web-add:hover {
+            background: #00acc1;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 188, 212, 0.3);
+        }
+
+        .btn-web-reject {
+            background: #f1f3f5;
+            color: #adb5bd;
+        }
+
+        .btn-web-reject:hover {
+            background: var(--danger);
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(255, 82, 82, 0.3);
+        }
+
+        /* Responsivo rápido */
+        @media (max-width: 800px) {
+            .web-container { flex-direction: column; max-width: 450px; }
+            .side-branding { width: 100%; padding: 40px; }
+            .main-content { padding: 40px 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="web-container">
+        <aside class="side-branding">
+            <a href="admin_mapa.html" class="btn-back"><i class="fas fa-chevron-left"></i> Volver</a>
+            <i class="fas fa-map-marked-alt main-icon"></i>
+            <h1>Agregar<br>Ubicación</h1>
+        </aside>
+
+        <main class="main-content">
+            
+            <div class="info-card">
+                <img src="images/flexi.png" alt="Logo Empresa">
+                <div class="address">
+                    <strong>Calzado Flexi</strong><br>
+                    Boulevard Jose María Morelos 5001,<br>
+                    León de los Aldama, Gto.
+                </div>
+            </div>
+
+            <div class="warning-banner">
+                <p><i class="fas fa-info-circle"></i> Recuerda que debes estar seguro al agregar una nueva ubicación al mapa oficial.</p>
+            </div>
+
+            <div class="button-group">
+                <button class="btn-web btn-web-reject" onclick="confirmarAccion('rechazada')">Rechazar</button>
+                <button class="btn-web btn-web-add" onclick="confirmarAccion('agregada')">Confirmar Registro</button>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        function confirmarAccion(tipo) {
+            // Un alert más limpio o podrías usar SweetAlert después
+            if(confirm('¿Estás seguro de que la ubicación ha sido ' + tipo + '?')) {
+                window.location.href = 'admin_mapa.html';
+            }
+        }
+    </script>
+
+</body>
+</html>

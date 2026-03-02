@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>EcoTech | Bienvenido</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#19a0aa">
+
+    <style>
+        :root {
+            --primary: #00bcd4;
+            --primary-dark: #00acc1;
+            --accent: #5dfdb4;
+            --text-dark: #2d3436;
+            --bg-gradient: linear-gradient(135deg, #f8fafd 0%, #e0f7fa 100%);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            background: var(--bg-gradient);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* DECORACIÓN DE FONDO (Círculos difusos) */
+        .shape {
+            position: absolute;
+            filter: blur(100px);
+            z-index: 0;
+            border-radius: 50%;
+            opacity: 0.5;
+        }
+        .shape-1 { width: 400px; height: 400px; background: var(--primary); top: -100px; left: -100px; }
+        .shape-2 { width: 300px; height: 300px; background: var(--accent); bottom: -50px; right: -50px; }
+
+        /* TARJETA PRINCIPAL WEB CON GLASSMORPHISM */
+        .login-container {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            width: 90%;
+            max-width: 480px;
+            padding: 60px 45px;
+            border-radius: 40px;
+            box-shadow: 0 25px 50px rgba(0, 188, 212, 0.15);
+            text-align: center;
+            z-index: 1;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.4s ease;
+        }
+
+        .login-container:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 35px 60px rgba(0, 188, 212, 0.2);
+        }
+
+        /* LOGO CIRCULAR */
+        .logo-wrapper {
+            width: 140px;
+            height: 140px;
+            background: white;
+            border-radius: 40px; /* Estilo Squircle moderno */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 35px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+            transform: rotate(-5deg);
+            transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .login-container:hover .logo-wrapper {
+            transform: rotate(0deg) scale(1.05);
+        }
+
+        .logo-wrapper img {
+            width: 90px;
+            object-fit: contain;
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+
+        p.subtitle {
+            color: #7f8c8d;
+            font-weight: 500;
+            margin-bottom: 40px;
+            font-size: 15px;
+        }
+
+        /* BOTONES ESPACIADOS */
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 22px; /* Más aire entre botones */
+        }
+
+        .btn-base {
+            width: 100%;
+            height: 65px;
+            border-radius: 20px;
+            font-size: 16px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            border: none;
+        }
+
+        .btn-company {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: #fff;
+            box-shadow: 0 10px 20px rgba(0, 188, 212, 0.3);
+        }
+
+        .btn-company:hover {
+            box-shadow: 0 15px 30px rgba(0, 188, 212, 0.4);
+            transform: translateY(-3px);
+            filter: brightness(1.1);
+        }
+
+        .btn-admin {
+            background: white;
+            color: var(--text-dark);
+            border: 2px solid #edf2f7;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+        }
+
+        .btn-admin:hover {
+            background: #f8fafd;
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .btn-base i {
+            font-size: 1.2rem;
+        }
+
+        /* Footer sutil */
+        .footer-text {
+            margin-top: 30px;
+            font-size: 13px;
+            color: #b2bec3;
+            font-weight: 600;
+        }
+
+        @keyframes pulse {
+        0% { transform: scale(1); opacity: 1; }
+        50% { transform: scale(1.1); opacity: 0.7; }
+        100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="splash" style="position:fixed; top:0; left:0; width:100%; height:100%; background:#19a0aa; display:flex; align-items:center; justify-content:center; z-index:9999;">
+    <img src="images/logo.png" style="width:120px; animation: pulse 2s infinite;">
+    </div>
+
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+
+    <div class="login-container">
+
+        <div class="logo-wrapper">
+            <img src="imagnes/logo.jpg" alt="EcoTech Logo">
+        </div>
+
+        <h1>¡Bienvenido!</h1>
+        <p class="subtitle">Selecciona tu tipo de acceso para continuar</p>
+
+        <div class="btn-group">
+            <button class="btn-base btn-company" onclick="location.href='empresa.html'">
+                <i class="fa-solid fa-building-circle-check"></i>
+                Continuar como empresa
+            </button>
+
+            <button class="btn-base btn-admin" onclick="location.href='admin.html'">
+                <i class="fa-solid fa-user-gear"></i>
+                Panel Administrador
+            </button>
+        </div>
+
+        <div class="footer-text">
+            EcoTech Industrial &copy; 2025
+        </div>
+
+    </div>
+
+    <script>
+    setTimeout(() => {
+    document.getElementById('splash').style.display = 'none';
+    }, 2000);
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js')
+      .then(() => console.log("EcoTech lista para instalarse"))
+      .catch(err => console.log("Fallo en registro", err));
+  }
+</script>
+
+</body>
+</html>

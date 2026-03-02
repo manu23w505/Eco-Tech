@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoTech | Mi Perfil</title>
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#19a0aa">
+    
+    <style>
+        :root {
+            --primary: #00bcd4;
+            --primary-dark: #19a0aa;
+            --bg: #f8fafd;
+            --card-bg: #ffffff;
+            --success: #00d084;
+            --danger: #ff5e57;
+            --warning: #ffbc00;
+            --text-main: #2d3436;
+            --text-muted: #636e72;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        body {
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .container {
+            max-width: 500px;
+            width: 100%;
+            background-color: var(--bg);
+            min-height: 100vh;
+            box-shadow: 0 0 30px rgba(0,0,0,0.05);
+            padding-bottom: 60px;
+        }
+        
+        /* Header con más presencia */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            padding: 40px 25px 60px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border-radius: 0 0 45px 45px;
+        }
+        
+        .header i {
+            color: white;
+            font-size: 26px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .header i:hover { transform: translateX(-5px); }
+        
+        .header h1 {
+            color: white;
+            font-size: 24px;
+            font-weight: 800;
+        }
+        
+        /* Perfil de Usuario */
+        .profile-card {
+            padding: 30px;
+            background: white;
+            margin: -35px 20px 30px;
+            border-radius: 35px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.06);
+        }
+        
+        .profile-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .avatar {
+            background: linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 100%);
+            width: 90px;
+            height: 90px;
+            border-radius: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 4px solid white;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+        
+        .avatar i { font-size: 45px; color: var(--primary-dark); }
+        
+        .user-details h2 { font-size: 24px; font-weight: 800; color: var(--text-main); }
+        .user-details p { font-size: 14px; color: var(--text-muted); font-weight: 500; }
+        
+        .descripcion-box {
+            background: #fcfdfe;
+            border: 1px solid #f1f4f8;
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .label {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--primary-dark);
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .descripcion-text {
+            font-size: 14px;
+            color: #576574;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+        
+        /* Botón de Documentación "Tuneado" */
+        .btn-doc {
+            width: 100%;
+            background: linear-gradient(135deg, #2d3436 0%, #4b5a5c 100%);
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 8px 20px rgba(45, 52, 54, 0.2);
+        }
+        
+        .btn-doc:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(45, 52, 54, 0.3);
+        }
+
+        /* Lista de Publicaciones */
+        .section-header {
+            padding: 0 30px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-header span {
+            font-weight: 800;
+            color: var(--text-main);
+            font-size: 18px;
+            white-space: nowrap;
+        }
+
+        .line { height: 2px; background: #eee; flex-grow: 1; border-radius: 2px; }
+
+        .publicacion {
+            background: white;
+            margin: 0 20px 15px;
+            padding: 22px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            border: 1px solid transparent;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+        }
+
+        .publicacion:hover {
+            border-color: var(--primary-light);
+            transform: scale(1.02);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+        }
+
+        .pub-info { flex-grow: 1; }
+        
+        .pub-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
+        
+        .fecha-badge { font-size: 10px; font-weight: 800; color: #b2bec3; text-transform: uppercase; }
+        
+        .pub-name { font-size: 17px; font-weight: 700; color: var(--text-main); display: block; }
+        
+        .tag {
+            display: inline-block;
+            background: #e0f7fa;
+            color: var(--primary-dark);
+            font-size: 10px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 8px;
+            margin: 6px 0;
+            text-transform: uppercase;
+        }
+
+        .pub-desc { font-size: 13px; color: var(--text-muted); font-weight: 500; display: block; }
+
+        .status-badge {
+            font-size: 10px;
+            font-weight: 800;
+            padding: 6px 12px;
+            border-radius: 12px;
+            text-transform: uppercase;
+        }
+        
+        .aprobado { background: #e6fff4; color: var(--success); }
+        .rechazado { background: #fff2f1; color: var(--danger); }
+        .pendiente { background: #fff9e6; color: var(--warning); }
+
+        .chevron { color: #dfe6e9; font-size: 20px; }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <i class="bi bi-chevron-left" onclick="window.location.href='nuevaprincipal.html'"></i>
+            <h1>Mi Cuenta</h1>
+        </div>
+        
+        <div class="profile-card">
+            <div class="profile-info">
+                <div class="avatar">
+                    <i class="bi bi-person-fill"></i>
+                </div>
+                <div class="user-details">
+                    <h2>Nombre123</h2>
+                    <p>correoelectronico@gmail.com</p>
+                </div>
+            </div>
+            
+            <div class="descripcion-box">
+                <span class="label">Sobre la empresa</span>
+                <p class="descripcion-text">Empresa dedicada a la venta y distribución de bebidas industriales y reciclaje de envases PET.</p>
+            </div>
+
+            <button class="btn-doc" onclick="window.location.href='subirdocumentacion.html'">
+                <i class="bi bi-file-earmark-arrow-up"></i>
+                Actualizar Documentación
+            </button>
+        </div>
+        
+        <div class="section-header">
+            <span>Mis Publicaciones</span>
+            <div class="line"></div>
+        </div>
+        
+        <a href="publicacion.html?id=1&estado=aprobado" class="publicacion">
+            <div class="pub-info">
+                <div class="pub-top">
+                    <span class="fecha-badge">25 Jun 2025</span>
+                    <span class="status-badge aprobado">Aprobado</span>
+                </div>
+                <span class="pub-name">Lote Botellas PET</span>
+                <span class="tag">Plástico</span>
+                <span class="pub-desc">Lote de botellas limpias listas para triturar.</span>
+            </div>
+            <i class="bi bi-chevron-right chevron"></i>
+        </a>
+        
+        <a href="publicacion.html?id=2&estado=rechazado" class="publicacion">
+            <div class="pub-info">
+                <div class="pub-top">
+                    <span class="fecha-badge">13 Jun 2025</span>
+                    <span class="status-badge rechazado">Rechazado</span>
+                </div>
+                <span class="pub-name">Residuos Varios</span>
+                <span class="tag">Mezclado</span>
+                <span class="pub-desc">Material pendiente de separación técnica.</span>
+            </div>
+            <i class="bi bi-chevron-right chevron"></i>
+        </a>
+        
+        <a href="publicacion.html?id=3&estado=pendiente" class="publicacion">
+            <div class="pub-info">
+                <div class="pub-top">
+                    <span class="fecha-badge">Hace 10 min</span>
+                    <span class="status-badge pendiente">Pendiente</span>
+                </div>
+                <span class="pub-name">PET Triturado</span>
+                <span class="tag">Plástico</span>
+                <span class="pub-desc">Muestra de material triturado grado A.</span>
+            </div>
+            <i class="bi bi-chevron-right chevron"></i>
+        </a>
+
+    </div>
+</body>
+</html>

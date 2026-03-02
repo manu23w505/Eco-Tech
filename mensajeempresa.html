@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoTech | Mensajes</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#19a0aa">
+
+    <style>
+        :root {
+            --primary: #00bcd4;
+            --primary-dark: #00acc1;
+            --primary-light: #e0f7fa;
+            --bg: #f0f4f8;
+            --text-main: #2d3436;
+            --text-muted: #95a5a6;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        body {
+            background-color: var(--bg);
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 40px 20px; /* Separación de los bordes de la ventana */
+            display: flex;
+            justify-content: center;
+            color: var(--text-main);
+        }
+
+        .app-container {
+            max-width: 600px; /* Un poco más ancho para web */
+            width: 100%;
+            background-color: transparent;
+            min-height: 90vh;
+            position: relative;
+        }
+
+        /* Header con más aire */
+        .chat-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            padding: 45px 30px 60px; /* Más padding superior e inferior */
+            border-radius: 30px;
+            color: white;
+            text-align: center;
+            position: relative;
+            box-shadow: var(--shadow);
+            margin-bottom: -30px; /* Para que la búsqueda monte encima con aire */
+        }
+
+        .btn-back {
+            position: absolute;
+            left: 25px;
+            top: 45px;
+            font-size: 24px;
+            color: white;
+            transition: 0.3s;
+        }
+        
+        .btn-back:hover { transform: scale(1.1); }
+
+        .chat-header h1 {
+            font-size: 28px;
+            font-weight: 800;
+            margin: 0;
+            letter-spacing: -1px;
+        }
+
+        /* Buscador más espacioso */
+        .search-section {
+            margin-top: 40px;
+            padding: 0 30px;
+            margin-bottom: 40px; /* Separación clara con la lista */
+        }
+
+        .search-bar-container {
+            display: flex;
+            align-items: center;
+            background: var(--white);
+            border-radius: 20px;
+            padding: 15px 25px;
+            gap: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .search-bar-container input {
+            border: none;
+            flex-grow: 1;
+            outline: none;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        /* Filtros con más margen */
+        .filter-tabs {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+
+        .filter-tabs::-webkit-scrollbar { height: 4px; }
+        .filter-tabs::-webkit-scrollbar-thumb { background: #dcdde1; border-radius: 10px; }
+
+        .tab-item {
+            background: var(--white);
+            color: var(--text-muted);
+            padding: 10px 22px;
+            border-radius: 14px;
+            font-size: 14px;
+            font-weight: 700;
+            white-space: nowrap;
+            border: none;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            transition: 0.3s;
+        }
+
+        .tab-item.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 8px 20px rgba(0, 188, 212, 0.3);
+        }
+
+        /* Lista de Chats: El "Secre" está en el margin-bottom */
+        .chat-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px; /* Espacio vertical entre tarjetas */
+            padding-bottom: 50px;
+        }
+
+        .chat-item {
+            display: flex;
+            padding: 22px; /* Más aire interno */
+            background: var(--white);
+            border-radius: 25px;
+            align-items: center;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(0,0,0,0.02);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+        }
+
+        .chat-item:hover {
+            transform: scale(1.03); /* Efecto de crecimiento */
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            border-color: var(--primary-light);
+        }
+
+        .logo-wrapper {
+            position: relative;
+            margin-right: 20px; /* Más espacio con el texto */
+        }
+
+        .company-logo {
+            width: 65px;
+            height: 65px;
+            border-radius: 18px;
+            object-fit: cover;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .online-dot {
+            position: absolute;
+            bottom: -2px;
+            right: -2px;
+            width: 16px;
+            height: 16px;
+            background: #5dfdb4;
+            border: 3px solid white;
+            border-radius: 50%;
+        }
+
+        .chat-info {
+            flex-grow: 1;
+        }
+
+        .chat-top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px; /* Más espacio entre nombre y mensaje */
+        }
+
+        .chat-name {
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--text-main);
+        }
+
+        .chat-date {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .chat-preview {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .unread-badge {
+            background: var(--primary);
+            color: white;
+            font-size: 12px;
+            min-width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            margin-left: 10px;
+        }
+
+        .status-sent {
+            color: var(--primary);
+            margin-right: 5px;
+        }
+
+        /* Estilo para Web: Scroll suave */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <header class="chat-header">
+            <a href="nuevaprincipal.html" class="btn-back"><i class="bi bi-arrow-left-short"></i></a>
+            <h1>Centro de Mensajes</h1>
+        </header>
+
+        <section class="search-section">
+            <div class="search-bar-container">
+                <i class="bi bi-search"></i>
+                <input type="text" placeholder="Buscar por empresa o material...">
+                <i class="bi bi-funnel" style="cursor:pointer"></i>
+            </div>
+
+            <div class="filter-tabs">
+                <button class="tab-item active">Todos</button>
+                <button class="tab-item">No leídos</button>
+                <button class="tab-item">Proveedores</button>
+                <button class="tab-item">Favoritos</button>
+            </div>
+        </section>
+
+        <div class="chat-list">
+            
+            <a href="chatempresa.html" class="chat-item">
+                <div class="logo-wrapper">
+                    <img src="images/coca.png" class="company-logo" alt="Coca Cola">
+                    <div class="online-dot"></div>
+                </div>
+                <div class="chat-info">
+                    <div class="chat-top-row">
+                        <span class="chat-name">Coca-Cola FEMSA</span>
+                        <span class="chat-date">10:45 AM</span>
+                    </div>
+                    <div class="chat-preview d-flex align-items-center">
+                        <i class="bi bi-check2-all status-sent"></i>
+                        <span>El lote de plástico PET está listo para recolección.</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="#" class="chat-item">
+                <div class="logo-wrapper">
+                    <img src="images/flexi.png" class="company-logo" alt="Flexi">
+                </div>
+                <div class="chat-info">
+                    <div class="chat-top-row">
+                        <span class="chat-name">Grupo Flexi</span>
+                        <span class="chat-date">Ayer</span>
+                    </div>
+                    <div class="chat-preview">
+                        <i class="bi bi-telephone-x me-1"></i> Llamada perdida (2 min)
+                    </div>
+                </div>
+            </a>
+
+            <a href="#" class="chat-item">
+                <div class="logo-wrapper">
+                    <img src="images/leon.png" class="company-logo" alt="Piel de León">
+                    <div class="online-dot"></div>
+                </div>
+                <div class="chat-info">
+                    <div class="chat-top-row">
+                        <span class="chat-name">Curtidos Piel de León</span>
+                        <span class="chat-date">Lunes</span>
+                    </div>
+                    <div class="chat-preview d-flex justify-content-between align-items-center">
+                        <span style="font-weight: 600; color: var(--text-main);">¿Podemos negociar el precio del cuero?</span>
+                        <span class="unread-badge">3</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="#" class="chat-item">
+                <div class="logo-wrapper">
+                    <div class="company-logo d-flex align-items-center justify-content-center" style="background: #f1f2f6;">
+                        <i class="bi bi-building fs-3 text-muted"></i>
+                    </div>
+                </div>
+                <div class="chat-info">
+                    <div class="chat-top-row">
+                        <span class="chat-name">Reciclados del Bajío</span>
+                        <span class="chat-date">15 Oct</span>
+                    </div>
+                    <div class="chat-preview">
+                        Gracias por su interés en nuestros servicios.
+                    </div>
+                </div>
+            </a>
+
+        </div>
+    </div>
+
+</body>
+</html>

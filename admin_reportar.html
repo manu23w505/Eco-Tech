@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoTech - Reportar Empresa</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#19a0aa">
+    <style>
+        body { font-family: 'Montserrat', sans-serif; background-color: #ffffff; margin: 0; }
+        div { text-align: center; }
+
+        /* Encabezado Azul */
+        .report-header { 
+            background-color: #00a8b5; 
+            color: white; 
+            padding: 30px 20px 60px 20px; 
+            border-radius: 0 0 40px 40px; 
+            position: relative;
+            margin-bottom: 100px;
+        }
+
+        /* Flecha blanca para resaltar sobre el azul */
+        .btn-back-global { 
+            position: absolute; 
+            left: 20px; 
+            top: 25px; 
+            color: white; 
+            font-size: 1.8rem; 
+            text-decoration: none;
+            z-index: 10;
+        }
+
+        /* Foto de perfil de la empresa */
+        .company-profile-img { 
+            width: 130px; 
+            height: 130px; 
+            border-radius: 50%; 
+            border: 5px solid white; 
+            margin-top: -65px; /* Sube la imagen para que muerda el header */
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            background-color: white;
+            object-fit: contain;
+        }
+
+        /* Caja de texto para el motivo */
+        .reason-box { 
+            background: #e0fcf5; 
+            border-radius: 25px; 
+            padding: 20px; 
+            margin: 20px; 
+            border: none;
+        }
+
+        .reason-box textarea {
+            color: #00a8b5;
+            font-weight: 500;
+        }
+
+        .reason-box textarea::placeholder {
+            color: #00a8b5;
+            opacity: 0.7;
+        }
+
+        /* Botón final de reporte */
+        .btn-reportar-final { 
+            background-color: #00a8b5; 
+            color: white; 
+            border-radius: 12px; 
+            width: 80%; 
+            padding: 12px; 
+            font-weight: bold; 
+            border: none; 
+            font-size: 1.1rem;
+            transition: 0.3s;
+        }
+
+        .btn-reportar-final:hover {
+            background-color: #e63946; /* Rojo al pasar el mouse para indicar peligro/reporte */
+            transform: scale(1.02);
+        }
+
+        .stars-report { color: #00a8b5; font-size: 1.2rem; }
+    </style>
+</head>
+<body>
+
+    <div class="report-header">
+        <a href="javascript:history.back()" class="btn-back-global">
+            <i class="fas fa-arrow-left"></i>
+        </a>
+        <h2 class="fw-bold mb-0">REPORTADO</h2>
+    </div>
+
+    <div class="text-center">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/c/ce/Coca-Cola_logo.svg" class="company-profile-img shadow">
+        <h3 class="mt-3 fw-bold mb-0">Nombre empresa</h3>
+        <h5 class="text-muted">Coca-Cola</h5>
+        <div class="stars-report">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+        </div>
+    </div>
+
+    <div class="reason-box">
+        <textarea class="form-control border-0 bg-transparent" rows="5" placeholder="Agregue el motivo por el que se reportó este perfil..."></textarea>
+    </div>
+
+    <p class="text-muted px-4" style="font-size: 0.85rem;">
+        Recuerda que debes de estar seguro al momento de reportar un perfil.
+    </p>
+
+    <div class="text-center mt-4">
+        <button class="btn-reportar-final" onclick="enviarReporte()">REPORTAR</button>
+    </div>
+
+    <script>
+        function enviarReporte() {
+            alert("El reporte ha sido enviado al sistema para su revisión.");
+            window.location.href = 'admin_empresa.html';
+        }
+    </script>
+
+</body>
+</html>

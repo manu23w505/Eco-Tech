@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>EcoTech | Autorizar Material</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#19a0aa">
+    
+    <style>
+        :root {
+            --primary-cian: #00bcd4;
+            --primary-mint: #5dfdb4;
+            --white: #ffffff;
+            --text-dark: #2d3436;
+            --bg-card: #eef4fb;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .product-container {
+            background: var(--white);
+            width: 100%;
+            max-width: 1000px;
+            border-radius: 40px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* Botón Volver */
+        .btn-back-float {
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            z-index: 10;
+            background: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--primary-cian);
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+        .btn-back-float:hover { transform: scale(1.1); background: var(--primary-cian); color: white; }
+
+        /* Sección Superior: Imagen y Badges */
+        .top-section {
+            display: flex;
+            padding: 40px;
+            gap: 40px;
+            background: #f8f9fa;
+        }
+
+        .image-gallery {
+            flex: 1;
+            text-align: center;
+        }
+
+        .main-img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .badges-row {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .badge-card {
+            background: white;
+            padding: 10px;
+            border-radius: 15px;
+            width: 80px;
+            text-align: center;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.05);
+            border: 1px solid #eee;
+        }
+
+        .badge-card i { color: var(--primary-cian); font-size: 1.5rem; margin-bottom: 5px; display: block; }
+        .badge-card span { font-size: 0.65rem; font-weight: 700; color: #888; text-transform: uppercase; }
+
+        /* Sección Inferior: Detalles */
+        .details-section {
+            padding: 40px;
+            background: white;
+            border-radius: 50px 50px 0 0;
+            margin-top: -30px;
+            box-shadow: 0 -15px 30px rgba(0,0,0,0.05);
+        }
+
+        .header-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .header-info h1 { margin: 0; color: var(--primary-cian); font-size: 1.8rem; font-weight: 800; }
+        .price { font-size: 1.8rem; color: var(--primary-cian); font-weight: 700; }
+
+        .rating { color: var(--primary-cian); margin-bottom: 20px; }
+        .rating i { margin-right: 2px; }
+        .btn-calificar {
+            background: var(--primary-cian); color: white; border: none;
+            padding: 5px 15px; border-radius: 10px; font-weight: 700; font-size: 0.8rem;
+            margin-left: 10px; cursor: pointer;
+        }
+
+        .grid-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .info-item { font-size: 1rem; color: #666; }
+        .info-item strong { color: var(--primary-cian); display: block; margin-bottom: 5px; font-size: 1.1rem; }
+
+        /* Mapa y Botones */
+        .map-preview {
+            background: #eee url('https://tiles.stadiamaps.com/tiles/alidade_smooth/13/21.1219/-101.6826.png');
+            height: 150px;
+            border-radius: 20px;
+            margin-top: 20px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            border: 1px solid #ddd;
+        }
+
+        .map-actions {
+            position: absolute;
+            bottom: 15px;
+            display: flex;
+            gap: 20px;
+            width: 80%;
+        }
+
+        .btn-action {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 800;
+            color: white;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .btn-autorizar { background: var(--primary-cian); }
+        .btn-rechazar { background: #00acc1; } /* Color cian oscuro según captura */
+
+    </style>
+</head>
+<body>
+
+    <div class="product-container">
+        <a href="admin_publicaciones.html" class="btn-back-float"><i class="fas fa-arrow-left"></i></a>
+
+        <div class="top-section">
+            <div class="image-gallery">
+                <img src="images/carton.png" alt="Cartón" class="main-img">
+                <div class="badges-row">
+                    <div class="badge-card"><i class="fas fa-box"></i><span>Cartón</span></div>
+                    <div class="badge-card"><i class="fas fa-users"></i><span>Productos Avícolas</span></div>
+                    <div class="badge-card"><i class="fas fa-building"></i><span>Empresa Grande</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="details-section">
+            <div class="header-info">
+                <h1>Piezas de cartón</h1>
+            </div>
+
+            <div class="rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                <button class="btn-calificar">Calificar</button>
+                <span style="float: right; color: var(--primary-cian); font-weight: 700;">Malo Medio Bueno</span>
+            </div>
+
+            <div class="grid-info">
+                <div class="info-item"><strong>Giro</strong>Productos Avícolas</div>
+                <div class="info-item"><strong>Cantidad</strong>200 Piezas</div>
+                <div class="info-item" style="grid-column: span 2;">
+                    <strong>Dirección</strong>
+                    Boulevard Jose María Morelos 5001, León de los Aldama, Gto.
+                </div>
+                <div class="info-item" style="grid-column: span 2;">
+                    <strong>Descripción</strong>
+                    200 piezas de 50 x 50 cm de cartón.
+                </div>
+            </div>
+
+            <h3 style="color: var(--primary-cian); font-weight: 800; margin-bottom: 10px;">Ubicación en el mapa</h3>
+            
+            <div class="map-preview">
+                <i class="fas fa-map-marker-alt" style="color: #ff5252; font-size: 2rem; z-index: 2; position: absolute;"></i>
+                
+            <div class="map-actions">
+                <button class="btn-action btn-autorizar" onclick="finalizar('autorizado')">Autorizar</button>
+                <button class="btn-action btn-rechazar" onclick="window.location.href='admin_rechazar_publicacion.html'">Rechazar</button>
+            </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function finalizar(estado) {
+            alert('El material ha sido ' + estado + ' correctamente.');
+            window.location.href = 'admin_publicaciones.html';
+        }
+    </script>
+
+</body>
+</html>

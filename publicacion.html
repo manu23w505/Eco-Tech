@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoTech | Detalle de Recurso</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#19a0aa">
+    
+    <style>
+        :root {
+            --primary: #19a0aa;
+            --primary-dark: #14838c;
+            --bg-light: #f8fafd;
+            --text-main: #2d3436;
+            --pending: #f5a623;
+            --approved: #00a86b;
+            --rejected: #d32f2f;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+        
+        body { background-color: #e9ecef; display: flex; justify-content: center; }
+        
+        .container-app {
+            max-width: 480px; width: 100%; background-color: white;
+            min-height: 100vh; box-shadow: 0 0 40px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        /* Header flotante sobre la imagen */
+        .header-overlay {
+            position: absolute; top: 0; width: 100%; z-index: 10;
+            padding: 20px; display: flex; align-items: center;
+        }
+
+        .btn-back {
+            background: rgba(255,255,255,0.9); width: 45px; height: 45px;
+            border-radius: 15px; display: flex; align-items: center;
+            justify-content: center; color: var(--primary); font-size: 22px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1); cursor: pointer;
+        }
+
+        /* Imagen de Producto Estilo Hero */
+        .hero-image {
+            width: 100%; height: 320px;
+            background: linear-gradient(to bottom, rgba(0,0,0,0) 40%, rgba(0,0,0,0.8) 100%), 
+                        url('images/pastico1.png'); /* Imagen de ejemplo PET */
+            background-size: cover; background-position: center;
+            display: flex; align-items: flex-end; padding: 30px 25px;
+        }
+
+        .hero-content h2 { color: white; font-weight: 800; font-size: 26px; margin: 0; text-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+        .hero-content .category-badge {
+            background: var(--primary); color: white; padding: 4px 12px;
+            border-radius: 8px; font-size: 11px; font-weight: 700; text-transform: uppercase;
+        }
+
+        /* Contenido del Detalle */
+        .content-body { padding: 25px; background: white; border-radius: 35px 35px 0 0; margin-top: -30px; position: relative; }
+
+        .status-pill {
+            position: absolute; top: -15px; right: 30px;
+            padding: 8px 20px; border-radius: 20px; color: white;
+            font-weight: 800; font-size: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .stars { color: #ffc107; font-size: 18px; margin-bottom: 20px; }
+
+        /* Grid de Info Industrial */
+        .info-section { margin-bottom: 25px; }
+        .section-title {
+            font-size: 11px; font-weight: 800; color: #a0aec0;
+            text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 15px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .section-title::after { content: ""; flex: 1; height: 1px; background: #edf2f7; }
+
+        .data-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .data-item { background: var(--bg-light); padding: 15px; border-radius: 18px; }
+        .data-label { font-size: 10px; font-weight: 700; color: #718096; display: block; margin-bottom: 2px; }
+        .data-value { font-size: 14px; font-weight: 700; color: var(--text-main); }
+
+        /* Calidad Selector Visual */
+        .quality-box {
+            display: flex; justify-content: space-between; background: var(--bg-light);
+            padding: 5px; border-radius: 15px;
+        }
+        .quality-opt {
+            flex: 1; text-align: center; padding: 10px; font-size: 13px;
+            font-weight: 700; color: #a0aec0; border-radius: 12px;
+        }
+        .quality-opt.active { background: white; color: var(--primary); box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+
+        /* Descripción y Mapa */
+        .desc-text { font-size: 14px; color: #4a5568; line-height: 1.6; font-weight: 500; }
+        
+        .map-placeholder {
+            width: 100%; height: 160px; border-radius: 25px;
+            background: #eef2f7; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; color: var(--primary);
+            font-weight: 700; font-size: 13px; border: 2px solid #fff;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .map-placeholder i { font-size: 30px; margin-bottom: 5px; }
+
+        /* Footer de Acción */
+        .footer-action {
+            padding: 20px; background: white; border-top: 1px solid #edf2f7;
+            display: flex; gap: 10px;
+        }
+        .btn-contact {
+            flex: 1; background: var(--primary); color: white; border: none;
+            padding: 16px; border-radius: 20px; font-weight: 800; font-size: 14px;
+            box-shadow: 0 10px 20px rgba(25, 160, 170, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="container-app">
+        <div class="header-overlay">
+            <div class="btn-back" onclick="history.back()">
+                <i class="bi bi-chevron-left"></i>
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <div class="hero-content">
+                <span class="category-badge">Plásticos / PET</span>
+                <h2>Botellas de Plástico</h2>
+            </div>
+        </div>
+
+        <div class="content-body">
+            <div id="statusPill" class="status-pill" style="background: var(--pending);">PENDIENTE</div>
+
+            <div class="stars">
+                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+                <span style="color: #a0aec0; font-size: 12px; margin-left: 5px;">(4.5)</span>
+            </div>
+
+            <div class="info-section">
+                <div class="section-title">Información del Ofertante</div>
+                <div class="data-grid">
+                    <div class="data-item">
+                        <span class="data-label">Empresa</span>
+                        <span class="data-value">EcoRecicla S.A.</span>
+                    </div>
+                    <div class="data-item">
+                        <span class="data-label">Cantidad</span>
+                        <span class="data-value">20 Kilos</span>
+                    </div>
+                    <div class="data-item">
+                        <span class="data-label">Giro</span>
+                        <span class="data-value">Industrial</span>
+                    </div>
+                    <div class="data-item">
+                        <span class="data-label">Tamaño</span>
+                        <span class="data-value">Mediana</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <div class="section-title">Calidad del Material</div>
+                <div class="quality-box">
+                    <div class="quality-opt">Baja</div>
+                    <div class="quality-opt active">Media</div>
+                    <div class="quality-opt">Alta</div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <div class="section-title">Descripción Detallada</div>
+                <p class="desc-text">
+                    Lote de 20kg de botellas de PET transparente, post-consumo industrial. Se encuentran prensadas y sin etiquetas, listas para proceso de triturado.
+                </p>
+            </div>
+
+            <div class="info-section">
+                <div class="section-title">Ubicación de Recolección</div>
+                <div class="map-placeholder">
+                    <i class="bi bi-geo-alt-fill"></i>
+                    Ver punto en el mapa
+                </div>
+                <p style="font-size: 12px; color: #718096; margin-top: 10px; font-weight: 600;">
+                    <i class="bi bi-geo-alt"></i> Blvd. J.M. Morelos 5001, León, Gto.
+                </p>
+            </div>
+        </div>
+
+        <div class="footer-action">
+            <button class="btn-contact">
+                <i class="bi bi-chat-dots-fill me-2"></i> SOLICITAR INTERCAMBIO
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const estado = urlParams.get('estado') || 'pendiente';
+        const pill = document.getElementById('statusPill');
+        const footer = document.querySelector('.footer-action');
+
+        if (estado === 'aprobado') {
+            pill.style.background = 'var(--approved)';
+            pill.textContent = 'APROBADO';
+            footer.style.display = 'flex';
+        } else if (estado === 'rechazado') {
+            pill.style.background = 'var(--rejected)';
+            pill.textContent = 'RECHAZADO';
+            footer.style.display = 'none';
+        } else {
+            pill.style.background = 'var(--pending)';
+            pill.textContent = 'EN REVISIÓN';
+            footer.style.display = 'none'; // No se puede contactar si no está aprobado
+        }
+    </script>
+</body>
+</html>

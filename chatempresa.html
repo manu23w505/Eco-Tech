@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoTech | Negociación Directa</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#19a0aa">
+
+    <style>
+        :root {
+            --primary: #00bcd4;
+            --primary-dark: #00acc1;
+            --primary-light: #e0fcf5;
+            --bg: #f0f4f8;
+            --text-main: #2d3436;
+        }
+
+        body { 
+            background-color: var(--bg); 
+            font-family: 'Montserrat', sans-serif;
+            padding: 40px 20px;
+        }
+        
+        /* Contenedor principal con más aire para Web */
+        .chat-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 35px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            height: 85vh;
+        }
+
+        /* Header Estilo EcoTech */
+        .chat-header { 
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); 
+            color: white; 
+            padding: 20px 30px; 
+            display: flex; 
+            align-items: center; 
+            z-index: 10;
+        }
+
+        .back-btn {
+            color: white;
+            font-size: 1.5rem;
+            margin-right: 20px;
+            transition: 0.3s;
+        }
+        .back-btn:hover { color: var(--primary-light); transform: translateX(-3px); }
+        
+        .company-status {
+            width: 12px;
+            height: 12px;
+            background: #5dfdb4;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 5px;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        /* Cuerpo del Chat con mayor separación */
+        .chat-body { 
+            background-color: #f8fafd; 
+            flex-grow: 1;
+            padding: 30px; 
+            overflow-y: auto; 
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* Burbujas de Mensaje */
+        .msg { 
+            border-radius: 22px; 
+            padding: 14px 20px; 
+            max-width: 65%; 
+            font-size: 0.95rem; 
+            position: relative;
+            line-height: 1.5;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.02);
+            margin-bottom: 10px;
+        }
+
+        .msg small {
+            display: block;
+            font-size: 0.7rem;
+            margin-top: 6px;
+            font-weight: 600;
+            opacity: 0.7;
+        }
+
+        .msg-received { 
+            background-color: white; 
+            align-self: flex-start; 
+            color: var(--text-main); 
+            border-bottom-left-radius: 4px;
+            border: 1px solid #edf2f7;
+        }
+
+        .msg-sent { 
+            background-color: var(--primary); 
+            color: white; 
+            align-self: flex-end; 
+            border-bottom-right-radius: 4px;
+        }
+
+        /* Card Informativa de Material (Nuevo) */
+        .material-card {
+            background: var(--primary-light);
+            border-left: 5px solid var(--primary);
+            padding: 15px;
+            border-radius: 15px;
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* Footer con Input */
+        .chat-footer { 
+            background-color: white; 
+            padding: 25px 30px; 
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .input-chat { 
+            background: #f1f4f9; 
+            border-radius: 30px; 
+            border: 2px solid transparent; 
+            padding: 14px 25px; 
+            flex-grow: 1;
+            outline: none;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+
+        .input-chat:focus {
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 15px rgba(0,188,212,0.1);
+        }
+
+        .icon-btn { 
+            color: var(--primary); 
+            font-size: 1.4rem; 
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .icon-btn:hover { color: var(--primary-dark); transform: translateY(-2px); }
+
+        .btn-send {
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0,188,212,0.3);
+            transition: 0.3s;
+        }
+
+        .btn-send:hover { transform: rotate(10deg) scale(1.1); background: var(--primary-dark); }
+
+        /* Scrollbar */
+        .chat-body::-webkit-scrollbar { width: 6px; }
+        .chat-body::-webkit-scrollbar-thumb { background: #dcdde1; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="chat-container">
+        <div class="chat-header">
+            <a href="mensajeempresa.html" class="back-btn"><i class="fas fa-chevron-left"></i></a>
+            <img src="images/coca.png" width="55" height="55" class="rounded-circle me-3 bg-white p-1">
+            <div>
+                <h5 class="mb-0 fw-bold">Coca-Cola FEMSA</h5>
+                <small class="opacity-75"><span class="company-status"></span> En línea ahora</small>
+            </div>
+            <div class="ms-auto d-none d-md-block">
+                <i class="fas fa-info-circle me-4 icon-btn text-white"></i>
+                <i class="fas fa-ellipsis-v icon-btn text-white"></i>
+            </div>
+        </div>
+
+        <div class="chat-body" id="chatBody">
+            <div class="text-center my-4"><span class="badge bg-light text-muted px-3 py-2 rounded-pill">Negociación iniciada - 24 Oct</span></div>
+            
+            <div class="material-card">
+                <i class="fas fa-recycle fs-2 text-primary"></i>
+                <div>
+                    <strong class="d-block">Interés en: PET Industrial Triturado</strong>
+                    <small class="text-muted">Cantidad: 500kg | Precio base: $12.00/kg</small>
+                </div>
+            </div>
+
+            <div class="msg msg-received">
+                Hola, vimos su publicación sobre el plástico PET. ¿Aún lo tienen disponible para recolección en León?
+                <small>10:35 AM</small>
+            </div>
+
+            <div class="msg msg-sent">
+                Hola. Sí, está disponible. Tenemos el lote listo en nuestra planta sur. ¿Les interesa pasar esta semana?
+                <small>10:38 AM</small>
+            </div>
+
+            <div class="msg msg-received">
+                Excelente. Si compramos los 500kg, ¿podrían hacernos un ajuste en el precio del flete?
+                <small>10:40 AM</small>
+            </div>
+
+            <div class="msg msg-sent">
+                Déjeme consultarlo con logística, pero es muy probable que sí.
+                <small>10:42 AM</small>
+            </div>
+        </div>
+
+        <div class="chat-footer">
+            <div class="d-flex gap-3 d-none d-md-flex">
+                <i class="fas fa-paperclip icon-btn"></i>
+                <i class="fas fa-camera icon-btn"></i>
+            </div>
+            <input type="text" id="userInput" class="input-chat" placeholder="Escribe tu propuesta o mensaje..." autocomplete="off">
+            <button class="btn-send" onclick="sendMessage()">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const chatBody = document.getElementById('chatBody');
+        const userInput = document.getElementById('userInput');
+
+        function sendMessage() {
+            const messageText = userInput.value.trim();
+            if (messageText !== "") {
+                const now = new Date();
+                const time = now.getHours() + ":" + now.getMinutes().toString().padStart(2, '0') + (now.getHours() >= 12 ? " PM" : " AM");
+
+                const messageDiv = document.createElement('div');
+                messageDiv.classList.add('msg', 'msg-sent');
+                messageDiv.innerHTML = `${messageText} <small>${time}</small>`;
+
+                chatBody.appendChild(messageDiv);
+                userInput.value = "";
+                
+                // Animación suave de scroll
+                chatBody.scrollTo({
+                    top: chatBody.scrollHeight,
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        userInput.addEventListener("keypress", (e) => {
+            if (e.key === "Enter") sendMessage();
+        });
+
+        window.onload = () => {
+            chatBody.scrollTop = chatBody.scrollHeight;
+        };
+    </script>
+</body>
+</html>

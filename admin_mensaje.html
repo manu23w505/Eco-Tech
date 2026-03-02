@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoTech - Chat</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#19a0aa">
+    <style>
+        body { 
+            background-color: #f4f7f6; 
+            padding-top: 50px; /* Bajado para que no tope con el header del navegador */
+        }
+        
+        .chat-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .chat-header { background-color: #00a8b5; color: white; padding: 15px 25px; display: flex; align-items: center; }
+        
+        .chat-body { 
+            background-color: #f1f2f6; 
+            height: 60vh; 
+            padding: 20px; 
+            overflow-y: auto; 
+            display: flex;
+            flex-direction: column;
+        }
+
+        .msg { 
+            border-radius: 20px; 
+            padding: 10px 15px; 
+            margin-bottom: 15px; 
+            max-width: 70%; 
+            font-size: 0.95rem; 
+            position: relative;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .msg small {
+            display: block;
+            font-size: 0.7rem;
+            margin-top: 5px;
+            opacity: 0.8;
+        }
+
+        .msg-received { background-color: #ffffff; align-self: flex-start; color: #333; border-bottom-left-radius: 2px; }
+        .msg-sent { background-color: #00a8b5; color: white; align-self: flex-end; border-bottom-right-radius: 2px; }
+
+        .chat-footer { 
+            background-color: #00a8b5; 
+            padding: 20px; 
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .input-chat { 
+            background: #e0fcf5; 
+            border-radius: 25px; 
+            border: none; 
+            padding: 12px 20px; 
+            flex-grow: 1;
+            outline: none;
+        }
+
+        .icon-btn { 
+            color: white; 
+            font-size: 1.3rem; 
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .icon-btn:hover { transform: scale(1.1); }
+
+        .btn-send {
+            background: white;
+            color: #00a8b5;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-send:hover { background: #e0fcf5; }
+
+        /* Scrollbar personalizado */
+        .chat-body::-webkit-scrollbar { width: 6px; }
+        .chat-body::-webkit-scrollbar-thumb { background: #ccc; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="chat-container">
+        <div class="chat-header">
+            <a href="admin_bandeja.html" class="text-white me-3 fs-3"><i class="fas fa-arrow-left"></i></a>
+            <img src="images/coca.png" width="45" height="45" class="rounded-circle me-3">
+            <div>
+                <h6 class="mb-0 fw-bold">Coca-Cola México</h6>
+                <small>Giro Comercial - Venta y distribución de bebidas</small>
+            </div>
+            <div class="ms-auto">
+                <i class="fas fa-phone me-3 icon-btn"></i>
+                <i class="fas fa-video icon-btn"></i>
+            </div>
+        </div>
+
+        <div class="chat-body" id="chatBody">
+            <div class="text-center my-3"><span class="badge bg-secondary opacity-50">Hoy</span></div>
+            
+            <div class="msg msg-received">
+                Hola, Buenas Tardes, tengo un problema con la app.
+                <small>1:35 PM</small>
+            </div>
+            <div class="msg msg-sent">
+                Hola, claro, ¿Cuál sería su problema?
+                <small>1:36 PM</small>
+            </div>
+            <div class="msg msg-received">
+                No encuentro la forma de agregar mi ubicación.
+                <small>1:40 PM</small>
+            </div>
+        </div>
+
+        <div class="chat-footer">
+            <i class="fas fa-camera icon-btn"></i>
+            <i class="fas fa-image icon-btn"></i>
+            <input type="text" id="userInput" class="input-chat" placeholder="Escribe un mensaje aquí..." autocomplete="off">
+            <button class="btn-send" onclick="sendMessage()">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const chatBody = document.getElementById('chatBody');
+        const userInput = document.getElementById('userInput');
+
+        // Función para enviar mensaje
+        function sendMessage() {
+            const messageText = userInput.value.trim();
+            
+            if (messageText !== "") {
+                // Obtener hora actual
+                const now = new Date();
+                const time = now.getHours() + ":" + now.getMinutes().toString().padStart(2, '0');
+
+                // Crear el elemento del mensaje
+                const messageDiv = document.createElement('div');
+                messageDiv.classList.add('msg', 'msg-sent');
+                messageDiv.innerHTML = `${messageText} <small>${time}</small>`;
+
+                // Agregar al chat
+                chatBody.appendChild(messageDiv);
+
+                // Limpiar input y hacer scroll abajo
+                userInput.value = "";
+                chatBody.scrollTop = chatBody.scrollHeight;
+            }
+        }
+
+        // Enviar con la tecla Enter
+        userInput.addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                sendMessage();
+            }
+        });
+
+        // Hacer scroll al final al cargar la página
+        window.onload = () => {
+            chatBody.scrollTop = chatBody.scrollHeight;
+        };
+    </script>
+</body>
+</html>

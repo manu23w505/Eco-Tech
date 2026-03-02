@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoTech | Detalle del Recurso</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#19a0aa">
+    
+    <style>
+        :root {
+            --primary: #19a0aa;
+            --primary-dark: #14838c;
+            --bg-light: #f8fafd;
+            --text-main: #2d3436;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+        
+        body { background-color: #e9ecef; display: flex; justify-content: center; }
+        
+        .container-app {
+            max-width: 480px; width: 100%; background-color: white;
+            min-height: 100vh; box-shadow: 0 0 40px rgba(0,0,0,0.1);
+            position: relative; padding-bottom: 100px;
+        }
+
+        /* Botón Regresar Flotante */
+        .btn-back {
+            position: absolute; top: 20px; left: 20px; z-index: 10;
+            background: rgba(255,255,255,0.9); width: 40px; height: 40px;
+            border-radius: 12px; display: flex; align-items: center;
+            justify-content: center; color: var(--primary); font-size: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1); cursor: pointer;
+        }
+
+        /* Imagen Hero */
+        .hero-img {
+            width: 100%; height: 300px;
+            background: linear-gradient(to bottom, rgba(0,0,0,0) 50%, rgba(0,0,0,0.7) 100%), 
+                        url('https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?q=80&w=500&auto=format&fit=crop');
+            background-size: cover; background-position: center;
+            display: flex; align-items: flex-end; padding: 25px;
+        }
+
+        .hero-title { color: white; font-weight: 800; font-size: 24px; margin: 0; }
+
+        /* Contenido */
+        .main-content { padding: 25px; background: white; border-radius: 30px 30px 0 0; margin-top: -25px; }
+
+        .status-pill {
+            display: inline-block; padding: 6px 15px; border-radius: 20px;
+            color: white; font-weight: 800; font-size: 11px; margin-bottom: 15px;
+        }
+
+        .section-label {
+            font-size: 10px; font-weight: 800; color: #a0aec0;
+            text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 12px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .section-label::after { content: ""; flex: 1; height: 1px; background: #f0f4f8; }
+
+        /* Grid de Datos */
+        .data-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 25px; }
+        .data-card { background: #f8fafd; padding: 15px; border-radius: 18px; border: 1px solid #f0f4f8; }
+        .d-label { display: block; font-size: 9px; font-weight: 700; color: #718096; text-transform: uppercase; }
+        .d-value { font-size: 14px; font-weight: 700; color: var(--text-main); }
+
+        /* Descripción */
+        .desc-box { font-size: 14px; color: #4a5568; line-height: 1.6; margin-bottom: 25px; }
+
+        /* Mapa Placeholder */
+        .map-box {
+            width: 100%; height: 150px; background: #edf2f7; border-radius: 20px;
+            display: flex; flex-direction: column; align-items: center;
+            justify-content: center; color: var(--primary); font-weight: 700;
+        }
+
+        /* Footer de Acción */
+        .footer-action {
+            position: fixed; bottom: 0; max-width: 480px; width: 100%;
+            background: white; padding: 20px; border-top: 1px solid #eee;
+            display: none; /* Se activa con JS si está aprobado */
+        }
+        .btn-contact {
+            background: var(--primary); color: white; border: none; width: 100%;
+            padding: 16px; border-radius: 20px; font-weight: 800;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container-app">
+        <div class="btn-back" onclick="history.back()">
+            <i class="bi bi-chevron-left"></i>
+        </div>
+
+        <div class="hero-img">
+            <h2 class="hero-title" id="display-titulo">Botellas de plástico</h2>
+        </div>
+
+        <div class="main-content">
+            <div id="status-pill" class="status-pill">CARGANDO...</div>
+            
+            <div class="section-label">Detalles de la Empresa</div>
+            <div class="data-grid">
+                <div class="data-card">
+                    <span class="d-label">Empresa</span>
+                    <span class="d-value">EcoRecicla S.A.</span>
+                </div>
+                <div class="data-card">
+                    <span class="d-label">Cantidad</span>
+                    <span class="d-value" id="display-cantidad">20 Kilos</span>
+                </div>
+                <div class="data-card">
+                    <span class="d-label">Giro</span>
+                    <span class="d-value">Reciclaje</span>
+                </div>
+                <div class="data-card">
+                    <span class="d-label">Tamaño</span>
+                    <span class="d-value">Mediana</span>
+                </div>
+            </div>
+
+            <div class="section-label">Descripción del Recurso</div>
+            <p class="desc-box">
+                Material recuperado de procesos industriales, clasificado y listo para intercambio. 
+                Se entrega en el punto acordado.
+            </p>
+
+            <div class="section-label">Ubicación</div>
+            <div class="map-box">
+                <i class="bi bi-geo-alt-fill fs-2"></i>
+                <span>León, Guanajuato</span>
+            </div>
+        </div>
+
+        <div class="footer-action" id="footer-action">
+            <button class="btn-contact">
+                SOLICITAR INTERCAMBIO
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Lógica para capturar datos de la URL
+        const params = new URLSearchParams(window.location.search);
+        const estado = params.get('estado') || 'pendiente';
+        const titulo = params.get('titulo') || 'Residuo Industrial';
+        const cantidad = params.get('cantidad') || '20';
+
+        // Inyectar datos en la vista
+        document.getElementById('display-titulo').textContent = titulo;
+        document.getElementById('display-cantidad').textContent = cantidad + ' Kilos';
+
+        // Configurar el color del estado
+        const pill = document.getElementById('status-pill');
+        const footer = document.getElementById('footer-action');
+
+        if (estado === 'aprobado') {
+            pill.style.backgroundColor = '#00a86b';
+            pill.textContent = 'APROBADO';
+            footer.style.display = 'block';
+        } else if (estado === 'rechazado') {
+            pill.style.backgroundColor = '#d32f2f';
+            pill.textContent = 'RECHAZADO';
+        } else {
+            pill.style.backgroundColor = '#f5a623';
+            pill.textContent = 'EN REVISIÓN';
+        }
+    </script>
+</body>
+</html>

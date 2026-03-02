@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoTech | Mapa de Empresas</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#19a0aa">
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <style>
+        :root {
+            --primary: #00bcd4;
+            --primary-dark: #00acc1;
+            --bg: #f8fafd;
+            --text-main: #2d3436;
+        }
+
+        body, html {
+            height: 100%;
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden;
+        }
+
+        #map {
+            height: 100vh;
+            width: 100%;
+            z-index: 1;
+        }
+
+        /* Buscador Superior estilo Captura */
+        .search-overlay {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 450px;
+            z-index: 1000;
+            background: white;
+            padding: 8px 15px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .search-overlay input {
+            border: none;
+            flex-grow: 1;
+            padding: 5px 10px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        .search-overlay i {
+            color: var(--primary);
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        /* Panel Inferior Deslizable */
+        .bottom-sheet {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 500px;
+            background: white;
+            z-index: 1000;
+            border-radius: 30px 30px 0 0;
+            padding: 20px;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
+        }
+
+        .sheet-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .handle {
+            width: 40px;
+            height: 4px;
+            background: #e0e0e0;
+            border-radius: 2px;
+            margin: 0 auto 15px;
+        }
+
+        .title-map {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .actions-map {
+            display: flex;
+            gap: 15px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #636e72;
+        }
+
+        .actions-map span { cursor: pointer; display: flex; align-items: center; gap: 5px; }
+
+        /* Botones de Filtro */
+        .filter-scroll {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+        .filter-scroll::-webkit-scrollbar { display: none; }
+
+        .btn-filter {
+            padding: 8px 20px;
+            border-radius: 20px;
+            border: 1.5px solid #eee;
+            background: white;
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+            color: #636e72;
+            transition: 0.3s;
+        }
+
+        .btn-filter.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Estilo para los Markers del Mapa */
+        .custom-marker {
+            background-color: #ff4757;
+            border: 2px solid white;
+            border-radius: 50%;
+            width: 15px;
+            height: 15px;
+            box-shadow: 0 0 10px rgba(255, 71, 87, 0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="search-overlay">
+        <i class="bi bi-chevron-left" onclick="history.back()"></i>
+        <i class="bi bi-search ms-2"></i>
+        <input type="text" placeholder="Buscar empresas o materiales...">
+        <i class="bi bi-list me-2"></i>
+        <i class="bi bi-x-lg"></i>
+    </div>
+
+    <div id="map"></div>
+
+    <div class="bottom-sheet">
+        <div class="handle"></div>
+        <div class="sheet-header">
+            <span class="title-map">Empresas registradas</span>
+            <div class="actions-map">
+                <span><i class="bi bi-share"></i> Compartir</span>
+                <span><i class="bi bi-bookmark"></i> Guardar</span>
+            </div>
+        </div>
+
+        <div class="filter-scroll">
+            <button class="btn-filter active">Todas</button>
+            <button class="btn-filter">Cerca de mi</button>
+            <button class="btn-filter">Filtrar <i class="bi bi-sliders"></i></button>
+            <button class="btn-filter">Verificadas</button>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        // Inicializar mapa centrado en una ubicación (ej. León, Gto)
+        var map = L.map('map', {
+            zoomControl: false // Quitamos controles para que se vea limpio como en la captura
+        }).setView([21.1227, -101.6804], 14);
+
+        // Capa de mapa clara (estilo Google Maps/CartoDB)
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+            attribution: '©OpenStreetMap'
+        }).addTo(map);
+
+        // Simulación de puntos (Markers rojos como en la imagen)
+        const puntos = [
+            [21.1250, -101.6850],
+            [21.1210, -101.6780],
+            [21.1280, -101.6750],
+            [21.1190, -101.6820],
+            [21.1245, -101.6730]
+        ];
+
+        puntos.forEach(pos => {
+            L.circleMarker(pos, {
+                radius: 8,
+                fillColor: "#ff4757",
+                color: "#fff",
+                weight: 2,
+                opacity: 1,
+                fillOpacity: 0.9
+            }).addTo(map);
+        });
+
+        // Eventos de los botones de filtro
+        document.querySelectorAll('.btn-filter').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelector('.btn-filter.active').classList.remove('active');
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

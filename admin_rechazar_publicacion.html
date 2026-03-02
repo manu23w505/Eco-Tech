@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>EcoTech | Rechazar Publicación</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#19a0aa">
+    
+    <style>
+        :root {
+            --primary-cian: #00bcd4;
+            --primary-mint: #5dfdb4;
+            --white: #ffffff;
+            --bg-soft: #eef4fb;
+            --text-muted: #888;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .reject-card {
+            background: var(--white);
+            width: 100%;
+            max-width: 500px;
+            border-radius: 40px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.1);
+            overflow: hidden;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+
+        /* Header Rojo/Cian de Rechazo */
+        .header-reject {
+            background: var(--primary-cian);
+            padding: 30px;
+            color: white;
+            text-align: center;
+            position: relative;
+            border-radius: 0 0 40px 40px;
+        }
+
+        .header-reject h1 {
+            margin: 0;
+            font-size: 1.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .btn-back {
+            position: absolute;
+            left: 20px;
+            top: 32px;
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+        }
+
+        /* Contenido */
+        .content { padding: 30px; text-align: center; }
+
+        .product-preview-img {
+            width: 80%;
+            max-width: 300px;
+            border-radius: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* Badges idénticos a la imagen */
+        .badges-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .badge-mini {
+            background: white;
+            border: 1.5px solid #eee;
+            padding: 8px;
+            border-radius: 12px;
+            width: 65px;
+            text-align: center;
+        }
+        .badge-mini i { color: var(--primary-cian); font-size: 1.2rem; display: block; margin-bottom: 3px; }
+        .badge-mini span { font-size: 0.55rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+
+        /* Cuadro de texto de motivo (Basado en la imagen) */
+        .reason-box {
+            background-color: #e8fff8; /* Verde menta muy claro como en la captura */
+            border-radius: 25px;
+            padding: 25px;
+            margin-top: 10px;
+        }
+
+        .reason-box textarea {
+            width: 100%;
+            background: rgba(255,255,255,0.7);
+            border: none;
+            border-radius: 20px;
+            padding: 20px;
+            font-family: 'Montserrat';
+            font-weight: 600;
+            color: var(--primary-cian);
+            resize: none;
+            outline: none;
+            box-sizing: border-box;
+            font-size: 0.9rem;
+        }
+
+        .reason-box textarea::placeholder { color: #a0d8e0; font-weight: 500; }
+
+        /* Botón Enviar */
+        .btn-send {
+            background-color: var(--primary-cian);
+            color: white;
+            border: none;
+            padding: 15px 50px;
+            border-radius: 15px;
+            font-weight: 800;
+            font-size: 1rem;
+            margin-top: 20px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: 0.3s;
+            box-shadow: 0 8px 20px rgba(0, 188, 212, 0.3);
+        }
+
+        .btn-send:hover {
+            transform: translateY(-3px);
+            background-color: #00acc1;
+            box-shadow: 0 12px 25px rgba(0, 188, 212, 0.4);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="reject-card">
+        <header class="header-reject">
+            <a href="admin_autorizar_publicacion.html" class="btn-back"><i class="fas fa-chevron-left"></i></a>
+            <h1>Rechazado</h1>
+        </header>
+
+        <div class="content">
+            <img src="images/carton.png" alt="Producto" class="product-preview-img">
+            
+            <div class="badges-container">
+                <div class="badge-mini"><i class="fas fa-box"></i><span>Cartón</span></div>
+                <div class="badge-mini"><i class="fas fa-users"></i><span>Avícola</span></div>
+                <div class="badge-mini"><i class="fas fa-building"></i><span>Grande</span></div>
+            </div>
+
+            <h2 style="font-size: 1.4rem; color: var(--primary-cian); margin-bottom: 5px; font-weight: 800;">Piezas de cartón</h2>
+            <p style="color: var(--text-muted); font-weight: 600; margin-bottom: 20px;">ID de publicación: #8829</p>
+
+            <div class="reason-box">
+                <textarea rows="4" id="motivo" placeholder="Agregue el motivo por el que se rechazo la publicación..."></textarea>
+                <button class="btn-send" onclick="enviarRechazo()">Enviar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function enviarRechazo() {
+            const motivo = document.getElementById('motivo').value;
+            if(motivo.trim() === "") {
+                alert("Por favor, escribe un motivo para el rechazo.");
+                return;
+            }
+            
+            alert('Notificación enviada al usuario. La publicación ha sido eliminada.');
+            window.location.href = 'admin_publicaciones.html'; // Regresa al panel principal
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoTech | Documentación</title>
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#19a0aa">
+    
+    <style>
+        :root {
+            --primary: #00bcd4;
+            --primary-dark: #19a0aa;
+            --bg: #f8fafd;
+            --card-bg: #ffffff;
+            --text-main: #2d3436;
+            --success: #00d084;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+        
+        body { background-color: #f0f2f5; display: flex; justify-content: center; }
+        
+        .container {
+            max-width: 500px;
+            width: 100%;
+            background-color: var(--bg);
+            min-height: 100vh;
+            padding-bottom: 40px;
+            position: relative;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            padding: 40px 25px;
+            color: white;
+            border-radius: 0 0 40px 40px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header i { font-size: 24px; cursor: pointer; }
+
+        .content { padding: 30px 20px; }
+
+        .instruction-card {
+            background: white;
+            padding: 20px;
+            border-radius: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.02);
+        }
+
+        .instruction-card h2 { font-size: 18px; font-weight: 800; color: var(--text-main); margin-bottom: 10px; }
+        .instruction-card p { font-size: 13px; color: #636e72; line-height: 1.5; }
+
+        /* Dropzone / Input de archivo */
+        .upload-box {
+            background: white;
+            border: 2px dashed #dfe6e9;
+            border-radius: 30px;
+            padding: 40px 20px;
+            text-align: center;
+            transition: 0.3s;
+            cursor: pointer;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .upload-box:hover, .upload-box.dragover {
+            border-color: var(--primary);
+            background: #f0fbff;
+        }
+
+        .upload-box i { font-size: 50px; color: var(--primary); margin-bottom: 15px; display: block; }
+        .upload-box span { font-weight: 700; color: var(--text-main); display: block; font-size: 15px; }
+        .upload-box small { color: #b2bec3; font-size: 12px; }
+
+        #fileInput { position: absolute; width: 100%; height: 100%; top: 0; left: 0; opacity: 0; cursor: pointer; }
+
+        /* Lista de archivos seleccionados */
+        .file-list { margin-top: 20px; }
+        .file-item {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 10px;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .file-item i.file-icon { font-size: 24px; color: var(--primary); }
+        .file-info { flex-grow: 1; }
+        .file-info strong { font-size: 14px; color: var(--text-main); display: block; width: 180px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .file-info span { font-size: 11px; color: #b2bec3; }
+
+        .remove-btn { color: #ff7675; cursor: pointer; font-size: 18px; transition: 0.2s; }
+        .remove-btn:hover { transform: scale(1.2); }
+
+        /* Botón de envío */
+        .btn-submit {
+            width: calc(100% - 40px);
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border: none;
+            padding: 20px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 800;
+            box-shadow: 0 10px 25px rgba(0, 188, 212, 0.3);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: 0.3s;
+        }
+
+        .btn-submit:disabled { background: #dfe6e9; box-shadow: none; cursor: not-allowed; }
+        
+        /* Modal de éxito */
+        .success-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255,255,255,0.95);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            text-align: center;
+        }
+        .success-overlay i { font-size: 80px; color: var(--success); margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <i class="bi bi-arrow-left" onclick="history.back()"></i>
+            <h1>Documentación</h1>
+        </div>
+
+        <div class="content">
+            <div class="instruction-card">
+                <h2>Verificación de Empresa</h2>
+                <p>Para operar en EcoTech, necesitamos validar tu Acta Constitutiva o RFC en formato PDF o imagen.</p>
+            </div>
+
+            <div class="upload-box" id="dropzone">
+                <i class="bi bi-cloud-arrow-up-fill"></i>
+                <span>Toca para subir archivos</span>
+                <small>PDF, PNG o JPG (Máx. 10MB)</small>
+                <input type="file" id="fileInput" accept=".pdf, .png, .jpg, .jpeg" multiple>
+            </div>
+
+            <div class="file-list" id="fileList">
+                </div>
+        </div>
+
+        <button class="btn-submit" id="submitBtn" disabled onclick="uploadFiles()">
+            <i class="bi bi-check-circle-fill"></i>
+            Enviar Documentos
+        </button>
+    </div>
+
+    <div class="success-overlay" id="successOverlay">
+        <i class="bi bi-check-circle-fill"></i>
+        <h2 style="font-weight: 800;">¡Recibido con éxito!</h2>
+        <p style="color: #636e72; margin: 15px 40px;">Nuestro equipo revisará tus documentos en un lapso de 24 a 48 horas.</p>
+        <button class="btn-submit" style="position: static; margin-top: 30px; transform: none;" onclick="location.href='usuario.html'">
+            Volver al Perfil
+        </button>
+    </div>
+
+    <script>
+        const fileInput = document.getElementById('fileInput');
+        const fileList = document.getElementById('fileList');
+        const submitBtn = document.getElementById('submitBtn');
+        const dropzone = document.getElementById('dropzone');
+        let filesArray = [];
+
+        // Manejar selección de archivos
+        fileInput.addEventListener('change', (e) => {
+            const newFiles = Array.from(e.target.files);
+            addFiles(newFiles);
+        });
+
+        // Drag & Drop visual
+        dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+        dropzone.addEventListener('dragleave', () => { dropzone.classList.remove('dragover'); });
+        dropzone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropzone.classList.remove('dragover');
+            addFiles(Array.from(e.dataTransfer.files));
+        });
+
+        function addFiles(newFiles) {
+            newFiles.forEach(file => {
+                // Evitar duplicados simples por nombre
+                if (!filesArray.find(f => f.name === file.name)) {
+                    filesArray.push(file);
+                    renderFiles();
+                }
+            });
+            updateButtonStatus();
+        }
+
+        function removeFile(index) {
+            filesArray.splice(index, 1);
+            renderFiles();
+            updateButtonStatus();
+        }
+
+        function renderFiles() {
+            fileList.innerHTML = '';
+            filesArray.forEach((file, index) => {
+                const size = (file.size / 1024 / 1024).toFixed(2);
+                const fileItem = document.createElement('div');
+                fileItem.className = 'file-item';
+                fileItem.innerHTML = `
+                    <i class="bi bi-file-earmark-text-fill file-icon"></i>
+                    <div class="file-info">
+                        <strong>${file.name}</strong>
+                        <span>${size} MB</span>
+                    </div>
+                    <i class="bi bi-x-circle-fill remove-btn" onclick="removeFile(${index})"></i>
+                `;
+                fileList.appendChild(fileItem);
+            });
+        }
+
+        function updateButtonStatus() {
+            submitBtn.disabled = filesArray.length === 0;
+        }
+
+        function uploadFiles() {
+            // Aquí iría la lógica de envío a servidor (Fetch/Axios)
+            // Por ahora, simulamos la carga
+            submitBtn.innerHTML = '<i class="bi bi-arrow-repeat spin"></i> Subiendo...';
+            submitBtn.disabled = true;
+
+            setTimeout(() => {
+                document.getElementById('successOverlay').style.display = 'flex';
+            }, 2000);
+        }
+    </script>
+
+    <style>
+        /* Animación de carga para el botón */
+        .spin {
+            animation: rotate 1s linear infinite;
+        }
+        @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    </style>
+
+</body>
+</html>

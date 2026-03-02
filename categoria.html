@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Categoría</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#19a0aa">
+
+<style>
+body{background:#f5f5f5;font-family:Arial;}
+.app{max-width:1300px;margin:auto;padding:20px;}
+.back{font-size:26px;color:#19a0aa;margin-bottom:15px;display:inline-block;}
+.title{color:#19a0aa;font-weight:700;font-size:26px;margin-bottom:20px;}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:20px;
+}
+
+.card-item{
+background:#e6ecf1;
+border-radius:14px;
+padding:12px;
+cursor:pointer;
+transition:.2s;
+}
+
+.card-item:hover{
+transform:translateY(-4px);
+box-shadow:0 6px 14px rgba(0,0,0,0.12);
+}
+
+.card-item img{
+width:100%;
+height:150px;
+object-fit:cover;
+border-radius:10px;
+margin-bottom:8px;
+}
+
+.name{color:#19a0aa;font-weight:600;}
+.desc{font-size:13px;color:#666;}
+
+.price-row{
+display:flex;
+justify-content:space-between;
+margin-top:6px;
+}
+
+.price{color:#19a0aa;font-weight:600;}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<a href="principal.html" class="back">
+<i class="bi bi-arrow-left"></i>
+</a>
+
+<div id="titulo" class="title"></div>
+
+<div id="grid" class="grid"></div>
+
+</div>
+
+<script>
+const productos = [
+{tipo:"Madera", img:"images/madera.png", nombre:"Madera reciclada"},
+{tipo:"Cuero", img:"images/cuero3.png", nombre:"Cuero reciclado"},
+{tipo:"Plástico", img:"images/plastico2.png", nombre:"Plástico triturado"},
+{tipo:"Metal", img:"images/metal.jfif", nombre:"Metal reciclado"},
+{tipo:"Aluminio", img:"images/aluminio.jfif", nombre:"Aluminio reciclado"},
+{tipo:"Telas", img:"images/telas.jpg", nombre:"Telas recicladas"},
+{tipo:"PVC", img:"images/pvc.jpg", nombre:"PVC industrial"},
+{tipo:"Papel", img:"images/papel.jfif", nombre:"Papel reciclado"},
+{tipo:"Carton", img:"images/carton.png", nombre:"Cartón reciclado"}
+];
+
+const params = new URLSearchParams(window.location.search);
+const tipo = params.get("tipo");
+
+titulo.innerText = tipo;
+
+const filtrados = productos.filter(p => p.tipo === tipo);
+
+filtrados.forEach(p=>{
+grid.innerHTML += `
+<div class="card-item">
+<img src="${p.img}">
+<div class="name">${p.nombre}</div>
+<div class="desc">${p.tipo}</div>
+</div>
+`;
+});
+</script>
+
+</body>
+</html>

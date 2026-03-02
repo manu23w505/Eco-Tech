@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>EcoTech | Gestión de Empresas</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#19a0aa">
+    <style>
+        :root {
+            --primary: #00a8b5;
+            --secondary: #e0fcf5;
+            --danger: #e63946;
+            --text: #333;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* HEADER */
+        .header {
+            display: flex;
+            align-items: center;
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+
+        .btn-back {
+            font-size: 24px;
+            color: var(--primary);
+            text-decoration: none;
+            margin-right: 20px;
+        }
+
+        .header h1 {
+            margin: 0;
+            color: var(--primary);
+            font-size: 1.8rem;
+            flex-grow: 1;
+        }
+
+        /* BUSCADOR */
+        .search-bar {
+            background: var(--secondary);
+            border-radius: 25px;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .search-bar input {
+            border: none;
+            background: transparent;
+            width: 100%;
+            padding-left: 10px;
+            outline: none;
+            font-size: 1rem;
+        }
+
+        /* LISTA DE EMPRESAS */
+        .company-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .company-card {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+
+        .company-card:hover {
+            transform: scale(1.01);
+        }
+
+        .company-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .company-logo {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--secondary);
+        }
+
+        .company-details h3 {
+            margin: 0;
+            font-size: 1.2rem;
+            color: var(--text);
+        }
+
+        .company-details p {
+            margin: 5px 0;
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        .stars {
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+
+        /* BOTONES DE ACCIÓN */
+        .actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-action {
+            padding: 10px 20px;
+            border-radius: 12px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+            font-size: 0.85rem;
+        }
+
+        .btn-review { background: var(--primary); color: white; }
+        .btn-review:hover { background: #008c96; }
+
+        .btn-report { background: #fce8e8; color: var(--danger); }
+        .btn-report:hover { background: var(--danger); color: white; }
+
+        /* BADGE DE VERIFICACIÓN */
+        .verified-badge {
+            color: #4cc9f0;
+            margin-left: 5px;
+        }
+
+        @media (max-width: 600px) {
+            .company-card { flex-direction: column; text-align: center; gap: 15px; }
+            .company-info { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header class="header">
+        <a href="admin_home.html" class="btn-back"><i class="fas fa-arrow-left"></i></a>
+        <h1>Gestión de Empresas</h1>
+        <i class="fas fa-building" style="color: var(--primary); font-size: 1.5rem;"></i>
+    </header>
+
+    <div class="search-bar">
+        <i class="fas fa-search" style="color: var(--primary);"></i>
+        <input type="text" placeholder="Buscar por nombre o RFC...">
+    </div>
+
+    <div class="company-list">
+        
+        <div class="company-card">
+            <div class="company-info">
+                <img src="images/coca.png" class="company-logo" alt="Logo">
+                <div class="company-details">
+                    <h3>Coca-Cola <i class="fas fa-check-circle verified-badge" title="Verificada"></i></h3>
+                    <p>Giro: Bebidas y Alimentos</p>
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="actions">
+                <button class="btn-action btn-review" onclick="verPerfil()">REVISAR PERFIL</button>
+            </div>
+        </div>
+
+        <div class="company-card">
+            <div class="company-info">
+                <img src="images/flexi.png" class="company-logo" alt="Logo">
+                <div class="company-details">
+                    <h3>Talento Flexi</h3>
+                    <p>Giro: Calzado e Industria</p>
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="actions">
+                <button class="btn-action btn-review" >REVISAR PERFIL</button>
+            </div>
+        </div>
+
+        <div class="company-card">
+            <div class="company-info">
+                <img src="images/leon.png" class="company-logo" alt="Logo">
+                <div class="company-details">
+                    <h3>Piel de León</h3>
+                    <p>Giro: Curtiduría</p>
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="actions">
+                <button class="btn-action btn-review">REVISAR PERFIL</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    function verPerfil() {
+        // Redirección lógica basada en tus capturas
+        window.location.href = 'admin_verificar_perfil.html';
+    }
+
+</script>
+
+</body>
+</html>
